@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "broken.py", line 6, in <module>
+    print(format_summary("Processed", 42))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "broken.py", line 2, in format_summary
+    return label + ": " + count
+           ~~~~~~~~~~~~~^~~~~~~
+TypeError: can only concatenate str (not "int") to str
