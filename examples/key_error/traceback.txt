@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "broken.py", line 10, in <module>
+    print(f"Total score: {total_score(scores, ['alice', 'bob', 'charlie'])}")
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "broken.py", line 4, in total_score
+    total += scores[name]
+             ~~~~~~^^^^^^
+KeyError: 'charlie'
