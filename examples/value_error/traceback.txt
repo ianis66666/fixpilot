@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "broken.py", line 6, in <module>
+    print(parse_price("9.99"))
+          ^^^^^^^^^^^^^^^^^^^
+  File "broken.py", line 2, in parse_price
+    return int(raw)
+           ^^^^^^^^
+ValueError: invalid literal for int() with base 10: '9.99'
