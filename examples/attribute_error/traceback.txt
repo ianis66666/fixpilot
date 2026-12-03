@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "broken.py", line 6, in <module>
+    print(shout("hello"))
+          ^^^^^^^^^^^^^^^
+  File "broken.py", line 2, in shout
+    return text.uppr()
+           ^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'uppr'. Did you mean: 'upper'?
