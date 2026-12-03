@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "broken.py", line 9, in <module>
+    result = compute_total([12, 18, 25])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "broken.py", line 5, in compute_total
+    return totla
+           ^^^^^
+NameError: name 'totla' is not defined. Did you mean: 'total'?
