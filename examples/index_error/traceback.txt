@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "broken.py", line 9, in <module>
+    print(f"Sum: {sum_scores([10, 20, 30])}")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "broken.py", line 4, in sum_scores
+    total += scores[i]
+             ~~~~~~^^^
+IndexError: list index out of range
