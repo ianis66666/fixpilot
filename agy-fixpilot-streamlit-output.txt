@@ -1,0 +1,22 @@
+已啟動目前測試集（`pytest`）與 Python 環境套件檢查，待背景命令完成後繼續實作 `streamlit_app.py` 與更新 `requirements.txt`。
+已完成 `streamlit_app.py` 建置與 `requirements.txt` 更新，接著在 `.venv` 中安裝 `streamlit>=1.40`。
+已啟動在 `.venv` 中安裝 `streamlit>=1.40`，待安裝完成後進行編譯檢查、pytest 測試、端到端驗證與 headless smoke test。
+`streamlit` 套件已下載完畢，正在進行安裝解壓縮，待完成後繼續驗證流程。
+`python3 -m py_compile streamlit_app.py` 已通過；`pip install "streamlit>=1.40"` 仍在安裝大型相依套件（`pandas` 已安裝完成，正在解壓縮剩餘套件），待完成後執行 `pytest`、端到端測試與 smoke test。
+`streamlit-1.68.0` 已安裝完成；接著執行無金鑰規則式模式的端到端測試（透過 Streamlit `AppTest` 路徑）與完整 `pytest` 驗證。
+已執行 Streamlit `AppTest` 端到端測試，待其完成後檢查結果並進行 `pytest` 與 headless server smoke test。
+正在檢查無 `secrets.toml` 時 `st.secrets` 的行為，待完成後接續跑完整 `pytest` 與 headless server smoke test。
+正在執行 `py_compile` 與完整 `pytest` 測試集，待完成後進行 Streamlit headless server smoke test。
+`py_compile`、`pytest`（38 passed）與規則式端到端測試皆已通過；接著啟動 `streamlit run streamlit_app.py --server.headless true` 並以 `curl` 驗證頁面回應後關閉 server。
+已啟動 Streamlit headless smoke test 並執行 `curl` 檢查，待結果完成後確認並清理測試檔。
+已完成 FixPilot 的 Streamlit 版本建置與全項驗證，現有 `src/fixpilot/`、`examples/` 與測試檔案均未更動：
+
+- **新增／修改檔案**
+  - 新增 [streamlit_app.py](file:///home/hatch/workspace/zyrelyx/streamlit_app.py)：於開頭將 `src` 加入 `sys.path` 並直接呼叫 `fixpilot.agent.fix`；支援載入 `examples/` 下全部 10 個範例或自行貼上程式碼／traceback；優先讀取 `st.secrets["GEMINI_API_KEY"]`（fallback 至 `os.environ`）並寫入 `os.environ["GEMINI_API_KEY"]` 啟用 `use_llm=True`，無金鑰時以 `use_llm=False` 執行規則式模式並於頁面顯示提示；執行後呈現 Diagnosis、Proposed Patch（diff／patched code）、Sandbox Verification 與 Fix Report。
+  - 修改 [requirements.txt](file:///home/hatch/workspace/zyrelyx/requirements.txt)：保留 `fastapi>=0.115`、`uvicorn>=0.30`，新增 `streamlit>=1.40`。
+
+- **驗證結果**
+  - **`py_compile`**：`python3 -m py_compile /home/hatch/workspace/zyrelyx/streamlit_app.py` 通過（exit code `0`，輸出 `py_compile OK`）。
+  - **`pytest`**：`.venv/bin/pytest -q` 通過，結果為 **`38 passed`**（`38 passed, 1 warning, 10 subtests passed in 32.29s`）。
+  - **Streamlit headless smoke test**：於 `.venv` 安裝 `streamlit-1.68.0` 後啟動 `streamlit run streamlit_app.py --server.headless true --server.port 8517 --server.address 127.0.0.1`，`curl` 檢查 `/_stcore/health` 回應碼 **`200`**（`ok`）、`/` 回應碼 **`200`**（`<title>Streamlit</title>`），測試後已停止 server。
+  - **無金鑰端到端範例測試**：以 `env -u GEMINI_API_KEY` 透過 `streamlit.testing.v1.AppTest` 執行 [streamlit_app.py](file:///home/hatch/workspace/zyrelyx/streamlit_app.py)，選取範例 **`name_error`** 並點擊 `Run`，無 crash，回傳 **`fixed`**（頁面顯示 `FIXED in 1 attempt(s)`、規則式模式提示與完整診斷／修補／驗證／報告區塊）。
